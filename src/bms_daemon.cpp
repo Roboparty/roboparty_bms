@@ -426,6 +426,10 @@ static void run_daemon(Protocol& proto, const std::string& port,
     std::vector<int> info_clients;
     int failure_count = 0;
 
+    // One full query round every POLL_INTERVAL_MS milliseconds. Default 1000 ms
+    // (1 Hz); tune via POLL_INTERVAL_MS in /etc/default/bms_daemon.
+    const int poll_interval_ms = env_int("POLL_INTERVAL_MS", 1000);
+
     while (g_running) {
         // Re-checks the destination each round: it may have appeared late, or
         // been reopened, in which case the tap is re-pointed at the new fd.
@@ -652,7 +656,7 @@ static void run_daemon(Protocol& proto, const std::string& port,
             }
         }
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+        std::this_thread::sleep_for(std::chrono::milliseconds(poll_interval_ms));
     }
 
     for (int c : clients) close(c);

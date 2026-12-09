@@ -91,7 +91,8 @@ sudo systemctl restart bms
 
 ## 数据新鲜度（SCUD485）
 
-SCUD485 客户端把"链路通"和"电池在应答"分开：`bms_daemon` 每秒做一轮 0x61+0x31 查询，全部成功才
+SCUD485 客户端把"链路通"和"电池在应答"分开：`bms_daemon` 每 `POLL_INTERVAL_MS`（默认 1000 ms，
+1 Hz）做一轮 0x61+0x31 查询，全部成功才
 广播一条完整快照、失败就什么都不发——每条上线的记录都对自身全部字段（含 power_on）负责，
 绝不混入上一轮的旧值；socket 常开而总线断掉因此是可识别的。
 

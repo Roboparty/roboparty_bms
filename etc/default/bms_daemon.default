@@ -5,8 +5,9 @@ TIMEOUT_MS=300
 BMS_ADDR=@BMS_ADDR@
 
 # Polling interval: one full query round every POLL_INTERVAL_MS milliseconds.
-# 1000 = 1 Hz (default); 500 = 2 Hz.
-POLL_INTERVAL_MS=1000
+# 250 = 4 Hz (default, keeps the long-press shutdown window observable);
+# 500 = 2 Hz; 1000 = 1 Hz.
+POLL_INTERVAL_MS=250
 
 # UART forwarding, inherited from robopi-addon's robopi-uart-bridge.
 # Every byte the daemon reads from the BMS bus is also written to

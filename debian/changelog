@@ -1,3 +1,15 @@
+roboparty-bms (1.6.7-1) stable; urgency=medium
+
+  * Put the serial port into raw binary mode: clear ICRNL/INLCR/IGNCR and the
+    other input translations so Modbus frames containing 0x0D are no longer
+    turned into 0x0A, which caused CRC failures and stale readings.
+  * Make the poll interval configurable via POLL_INTERVAL_MS (default 250 ms,
+    4 Hz) and schedule rounds from the start of each round, so the long-press
+    shutdown transition and off-frame sequence are not missed or stretched by
+    the read time.
+
+ -- RoboParty <2321901849@qq.com>  Wed, 16 Dec 2026 18:20:00 +0800
+
 roboparty-bms (1.6.6-1) stable; urgency=medium
 
   * Expose the TWS pack's SW/HW version and serial number through the SDK

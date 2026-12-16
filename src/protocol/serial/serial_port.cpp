@@ -43,8 +43,12 @@ bool SerialPort::open(const std::string& port, int baud_rate, int vmin, int vtim
     tty.c_cflag &= ~(PARENB | CSTOPB | CSIZE | CRTSCTS);
     tty.c_cflag |= CS8;
 
-    tty.c_lflag &= ~(ICANON | ECHO | ECHOE | ISIG);
-    tty.c_iflag &= ~(IXON | IXOFF | IXANY);
+    // Modbus RTU is binary: clear every input and output transformation.
+    // In particular ICRNL turns a CRC/data byte 0x0D into 0x0A, which made
+    // the daemon reject valid battery frames and keep presenting old values.
+    tty.c_lflag &= ~(ICANON | ECHO | ECHOE | ECHONL | ISIG | IEXTEN);
+    tty.c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR |
+                     ICRNL | IXON | IXOFF | IXANY);
     tty.c_oflag &= ~OPOST;
 
     tty.c_cc[VMIN] = static_cast<cc_t>(vmin);

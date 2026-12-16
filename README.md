@@ -97,8 +97,8 @@ sudo systemctl restart bms
 ## Data Freshness (SCUD485)
 
 The SCUD485 client separates "the transport is up" from "the battery is answering".
-`bms_daemon` polls the pack with one 0x61+0x31 round per `POLL_INTERVAL_MS` (default 1000 ms,
-1 Hz) and publishes either a complete fresh snapshot or nothing at all: a record on the wire always
+`bms_daemon` polls the pack with one 0x61+0x31 round per `POLL_INTERVAL_MS` (default 250 ms,
+4 Hz) and publishes either a complete fresh snapshot or nothing at all: a record on the wire always
 vouches for every field it
 carries (power_on included) and never mixes in values from an older round, so a socket that
 stays open while the bus is dead is detectable.

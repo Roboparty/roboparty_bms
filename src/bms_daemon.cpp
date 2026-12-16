@@ -426,11 +426,15 @@ static void run_daemon(Protocol& proto, const std::string& port,
     std::vector<int> info_clients;
     int failure_count = 0;
 
-    // One full query round every POLL_INTERVAL_MS milliseconds. Default 1000 ms
-    // (1 Hz); tune via POLL_INTERVAL_MS in /etc/default/bms_daemon.
-    const int poll_interval_ms = env_int("POLL_INTERVAL_MS", 1000);
+    // One full query round every POLL_INTERVAL_MS milliseconds. Default 250 ms
+    // (4 Hz): the long-press power-off sequence has a short transition/count
+    // window, and the old 1 Hz loop made it easy to miss 0x00100005 or to
+    // collect fewer than the required 8 off frames. Tune via POLL_INTERVAL_MS
+    // in /etc/default/bms_daemon; a value <= 0 keeps the loop back-to-back.
+    const int poll_interval_ms = env_int("POLL_INTERVAL_MS", 250);
 
     while (g_running) {
+        const auto round_start = std::chrono::steady_clock::now();
         // Re-checks the destination each round: it may have appeared late, or
         // been reopened, in which case the tap is re-pointed at the new fd.
         if (forwarder) forwarder->poll_sink();
@@ -656,7 +660,17 @@ static void run_daemon(Protocol& proto, const std::string& port,
             }
         }
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(poll_interval_ms));
+        if (poll_interval_ms > 0) {
+            // Keep the configured cadence instead of adding the bus/read time
+            // on top of the interval; variable 1.15-1.45 s periods made the
+            // long-press frame thresholds unpredictable.
+            const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now() - round_start);
+            if (elapsed.count() < poll_interval_ms) {
+                std::this_thread::sleep_for(
+                    std::chrono::milliseconds(poll_interval_ms - elapsed.count()));
+            }
+        }
     }
 
     for (int c : clients) close(c);

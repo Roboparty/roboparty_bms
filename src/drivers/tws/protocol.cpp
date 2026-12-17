@@ -201,6 +201,10 @@ bool BmsProtocol::read_io_state(bms::BatteryStatus& status) {
 }
 
 bool BmsProtocol::read_serial_number(std::string& sn) {
+    // The pack needs a bus quiet gap after the previous reply before answering
+    // 0x9016. Sending immediately after read_io_state()/read_version_info()
+    // makes it drop the SN request and time out every poll round.
+    usleep(50000);
     serial_.flush();
     send_read_request(0x9016, 16);
     std::vector<uint8_t> buf;
@@ -215,6 +219,7 @@ bool BmsProtocol::read_serial_number(std::string& sn) {
 // 16 ASCII chars, NUL/space padded). Distinct from the 0x9026 SW/HW words:
 // those are internal version numbers, this is what the vendor tool shows.
 bool BmsProtocol::read_app_version_string(std::string& out) {
+    usleep(50000);
     serial_.flush();
     send_read_request(0xB007, 8);
     std::vector<uint8_t> buf;

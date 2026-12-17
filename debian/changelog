@@ -1,3 +1,14 @@
+roboparty-bms (1.6.8-1) stable; urgency=medium
+
+  * Fix TWS serial-number query timing: wait 50 ms before requesting 0x9016
+    (and before the 0xB007 display-version read). The pack drops a request sent
+    immediately after the previous reply; the retry timeout stretched each
+    250 ms poll round to about 454 ms.
+  * Update TWS LB-13S2P APP firmware to v010 (20261210-01) and point the
+    OTA default firmware path at the new image.
+
+ -- RoboParty <2321901849@qq.com>  Thu, 17 Dec 2026 18:30:00 +0800
+
 roboparty-bms (1.6.7-1) stable; urgency=medium
 
   * Put the serial port into raw binary mode: clear ICRNL/INLCR/IGNCR and the

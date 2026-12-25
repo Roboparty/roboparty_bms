@@ -1,3 +1,13 @@
+roboparty-bms (1.6.9-1) stable; urgency=medium
+
+  * Update TWS LB-13S2P APP firmware to v011 (20261225-00) and remove the
+    v010 image. The firmware is now shipped as
+    firmware/TWS_LB-13S2P_APP_v011_20261225-00.bin.
+  * Point the OTA default firmware path in scripts/bms_ota.py and the
+    README / README_CN examples at the new image.
+
+ -- dgldgl <1035377903@qq.com>  Fri, 25 Dec 2026 18:00:00 +0800
+
 roboparty-bms (1.6.8-1) stable; urgency=medium
 
   * Fix TWS serial-number query timing: wait 50 ms before requesting 0x9016

@@ -138,7 +138,7 @@ build mistakenly used Bit0). Full key list in the Chinese README section above.
 ## 🔄 OTA Firmware Update
 
 1. Place the new firmware package at
-   `${ROBOOS_PREFIX:-/opt/roboparty}/lib/firmware/TWS_LB-13S2P_APP_v010_20261210-01.bin`
+   `${ROBOOS_PREFIX:-/opt/roboparty}/lib/firmware/TWS_LB-13S2P_APP_v011_20261225-00.bin`
    (the path used by the packaged service), or run the script directly with a
    custom file:
    ```bash

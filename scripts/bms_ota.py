@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROBOOS_PREFIX = Path(os.environ.get("ROBOOS_PREFIX", Path(__file__).resolve().parent.parent))
 DEFAULT_FIRMWARE = str(
-    ROBOOS_PREFIX / "lib/firmware/TWS_LB-13S2P_APP_v010_20261210-01.bin"
+    ROBOOS_PREFIX / "lib/firmware/LB-13S2P_APP_v011_20261225-00.bin"
 )
 
 RESPONSE_PAYLOAD_LENGTHS = {
